@@ -204,7 +204,8 @@ class DeliverTests(unittest.TestCase):
         with mock.patch.object(sys, "argv", [str(SCRIPT), "find", TID]):
             result = deliver.main()
         self.assertEqual(result["profile"], "primary")
-        self.assertEqual(result["cli"], Path(sys.executable).name)
+        # cli() resolves the override; on hosted Unix runtimes sys.executable is often a symlink.
+        self.assertEqual(result["cli"], Path(sys.executable).resolve().name)
         self.assertEqual(result["latest_user"], "2099-01-01T00:00:01.000Z")
         self.assertNotIn("content", result)
 

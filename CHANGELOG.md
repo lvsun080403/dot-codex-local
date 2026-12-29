@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-30
+
+- Fixed a test that assumed `sys.executable` is not a symlink. Hosted Linux Python exposes `python` as a link to `python3.12`, while `cli()` intentionally reports the resolved executable name. No delivery behavior changed.
+- `--version` now reports 1.0.1.
+
 ## 1.0.0 — 2026-12-30
 
 First public, portable release.

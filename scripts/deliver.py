@@ -248,7 +248,7 @@ def main():
     a.add_argument('value',nargs='?')
     a.add_argument('--reply',action='store_true')
     a.add_argument('--repeat-key')
-    a.add_argument('--version',action='version',version='dot-codex-local 1.0.0')
+    a.add_argument('--version',action='version',version='dot-codex-local 1.0.1')
     args=a.parse_args()
     verify_host()
     meta,f=locate(args.target,args.action=='find')
